@@ -1,4 +1,4 @@
-# Smart Police Station & Public Safety Platform for Nagpur
+f# Smart Police Station & Public Safety Platform for Nagpur
 
 Nagpur Smart Police Station is a web application designed to digitize public safety operations, improve citizen-officer communication, automate shift scheduling, broadcast emergency alerts, and leverage AI safety assistance.
 
