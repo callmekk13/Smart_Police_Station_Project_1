@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-police-dark: #0B132B;
+  --color-police-navy: #1C2541;
+  --color-police-steel: #3A506B;
+  --color-police-light: #5BC0BE;
+  --color-police-gold: #FFD700;
+  --color-police-goldhover: #E6C200;
+  --color-police-card: #1F2A44;
+}
+
+/* Custom Scrollbars for Slate UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B132B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1C2541;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3A506B;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: #0B132B;
+  color: #F8F9FA;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism card styles */
+.glass-panel {
+  background: rgba(28, 37, 65, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.glass-panel-glow {
+  background: rgba(28, 37, 65, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(91, 192, 190, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Leaflet maps custom height and styling override */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.5rem;
+  background-color: #0B132B !important;
+}
+
+/* Hide leaflet attribution in clean dashboard layouts */
+.leaflet-control-attribution {
+  display: none !important;
+}
+
+/* Dynamic button transitions */
+.btn-primary {
+  @apply bg-gradient-to-r from-police-light to-police-steel text-police-dark font-semibold px-4 py-2 rounded-lg hover:brightness-110 active:scale-95 transition-all duration-200 shadow-md;
+}
+
+.btn-secondary {
+  @apply border border-police-steel text-police-light hover:bg-police-steel/20 active:scale-95 px-4 py-2 rounded-lg transition-all duration-200;
+}
+
+.btn-gold {
+  @apply bg-gradient-to-r from-police-gold to-yellow-500 text-police-dark font-bold px-4 py-2 rounded-lg hover:brightness-110 active:scale-95 transition-all duration-200 shadow-md;
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
