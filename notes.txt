@@ -1,0 +1,92 @@
+========================================================================
+                      NAGPUR SMART POLICE STATION PLATFORM
+                                DEVELOPER NOTES
+========================================================================
+
+1. PROJECT OVERVIEW
+-------------------
+The Nagpur Smart Police Station Platform is a decoupled fullstack application 
+designed to digitize citizen services, optimize tactical law enforcement 
+patrolling, broadcast emergency alerts, and provide conversational security 
+guidelines via AI assistants. 
+
+
+2. ROLE-BASED PORTALS & SEEDED DEMO ACCOUNTS
+--------------------------------------------
+The database is seeded with preset users of different roles to demonstrate 
+the functionalities. The default password is case-sensitive:
+
+* CITIZEN PORTAL
+  - Purpose: Register FIRs, submit anonymous tips, toggle 5-sec emergency countdowns, 
+             rate services, search directories, and chat with CopAssist.
+  - Username: citizen_kartikey
+  - Password: citizen123
+
+* POLICE OFFICER PORTAL
+  - Purpose: View assigned cases, receive sound-triggered visual SOS coordinates, 
+             view crime hotspot maps, and plan Dijkstra-optimized patrols.
+  - Username: officer_sharma    (Assigned to Sadar Police Station)
+  - Username: officer_patil     (Assigned to Sitabuldi Police Station)
+  - Username: officer_deshmukh  (Assigned to Sonegaon Police Station)
+  - Password: officer123
+
+* ADMINISTRATOR PORTAL
+  - Purpose: Roster officers into shift patterns, broadcast priority alerts, 
+             and review satisfaction metrics logs.
+  - Username: admin
+  - Password: admin123
+
+
+3. KEY BUSINESS LOGIC & TECHNICAL MODULES
+-----------------------------------------
+
+* A. LIVE SOS DISPATCHER
+  - Captures citizen latitude & longitude using HTML5 Geo-location APIs.
+  - Sends a POST request to `/api/sos`.
+  - Officer Dashboard polls `/api/sos` for active alerts.
+  - On receipt, the officer console sounds a high-frequency alarm and flashes red.
+  - Officer can mark alerts as 'resolved'.
+
+* B. SMART PATROL PATHFINDER (DIJKSTRA OPTIMIZER)
+  - Connects Nagpur police stations by calculating distance weightings using 
+    the Haversine formula (computes distances between coordinate sets on a sphere).
+  - Integrates crime density offsets: edges that contain historical crime records 
+    within 300m have their mathematical cost discounted. This weight reduction 
+    biases the Dijkstra algorithm to select crime-prone paths, directing patrols 
+    to high-risk segments.
+
+* C. NAGPUR COPASSIST AI CHATBOT
+  - Prompts a floating chat widget.
+  - Calls Gemini API using `GEMINI_API_KEY`.
+  - Fallback logic: If the API key is not present or a network request fails, 
+    the backend activates a local keyword rules engine. Regular expressions for 
+    terms like "fir", "complaint", "cyber", "women", or "station" trigger pre-written 
+    Nagpur Police standard operational procedures.
+
+
+4. LOCAL SETUP & ENVIRONMENT CONFIGURATION
+------------------------------------------
+
+* DATABASE SETUP
+  - By default, the application checks if a PostgreSQL instance is reachable on 
+    localhost:5432. If not, it automatically falls back to an SQLite database file 
+    named `nagpur_safety.db` in the backend folder.
+  - Seed database using: python3 seed.py (clears previous tables and recreates them).
+
+* RUNNING THE BACKEND
+  1. cd backend
+  2. pip3 install -r requirements.txt
+  3. python3 app.py (Starts dev server at http://localhost:5001)
+
+* RUNNING THE FRONTEND
+  1. cd frontend
+  2. npm install
+  3. npm run dev (Starts bundler server at http://localhost:5173)
+
+
+5. STACK SPECIFICATION
+----------------------
+* Frontend: React, Vite, React Router, Tailwind CSS, Leaflet Maps, Chart.js.
+* Backend: Python Flask, Flask-SQLAlchemy (PostgreSQL/SQLite), Flask-JWT-Extended, CORS.
+* AI: Gemini API.
+========================================================================

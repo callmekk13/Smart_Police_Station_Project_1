@@ -1,0 +1,59 @@
+========================================================================
+                      NAGPUR SMART POLICE STATION PROJECT
+                             DIRECTORY STRUCTURE
+========================================================================
+
+SPS_Kartikey/
+├── backend/                         # Python Flask Backend REST API
+│   ├── routes/                      # Route Blueprints for API endpoints
+│   │   ├── alerts.py                # Public emergency notification broadcast
+│   │   ├── analytics.py             # Hotspot analysis and crime rate charts
+│   │   ├── auth.py                  # JWT Auth (Register, Login, Role verification)
+│   │   ├── chatbot.py               # CopAssist AI chatbot (Gemini & rule engine)
+│   │   ├── complaints.py            # Anonymous and registered complaints handler
+│   │   ├── feedback.py              # Citizen service review and rating store
+│   │   ├── fir.py                   # First Information Report filing & tracking
+│   │   ├── patrol.py                # Smart Patrol Optimizer (Dijkstra Pathfinder)
+│   │   ├── sos.py                   # Urgent GPS SOS dispatcher & beep trigger
+│   │   └── stations.py              # Nagpur Station Directory lookup API
+│   ├── app.py                       # App initialization, database mapping, and CORS configuration
+│   ├── config.py                    # Database connections, JWT parameters, & environment secrets
+│   ├── models.py                    # Database models (User, FIR, Complaint, SOS, Officer, Station, Feedback)
+│   ├── requirements.txt             # Python packages required (Flask, SQLAlchemy, etc.)
+│   └── seed.py                      # Nagpur police stations & historical crime seeder script
+│
+├── frontend/                        # React (Vite) Frontend Web Application
+│   ├── public/                      # Static icons, logos, and favicons
+│   ├── src/                         # Source files containing application logic
+│   │   ├── assets/                  # Hero banners, SVG animations, and default images
+│   │   ├── components/              # Shared widget controls
+│   │   │   └── AIAssistant.jsx      # Nagpur CopAssist AI floating helper widget
+│   │   ├── pages/                   # User interface dashboards & auth views
+│   │   │   ├── AdminDashboard.jsx   # Admin portal: Shifts, Users, and Alerts broadcast
+│   │   │   ├── CitizenDashboard.jsx # Citizen portal: FIR tracking, SOS timer, AI guide
+│   │   │   ├── Landing.jsx          # Public page presenting city security info & CopAssist
+│   │   │   ├── Login.jsx            # Portal authentication selector panel
+│   │   │   ├── OfficerDashboard.jsx # Officer portal: Case logs, live SOS coordinates, Maps
+│   │   │   └── Register.jsx         # Citizen registration screen
+│   │   ├── api.js                   # Centralized Axios interceptor configuring token authorization
+│   │   ├── App.css                  # Custom component style modifiers
+│   │   ├── App.jsx                  # Main router definitions and root element structure
+│   │   ├── index.css                # Styling guidelines and Tailwind configurations
+│   │   └── main.jsx                 # Vite application mount handler
+│   ├── package.json                 # Node.js dependencies and script configs
+│   ├── tailwind.config.js           # Tailwind utility design configurations
+│   └── vite.config.js               # Development proxy and bundler setup
+│
+├── snapshots/                       # Step-by-step screenshots in PNG format
+│   ├── landing.png                  # Landing Page screenshot
+│   ├── login.png                    # Login Page screenshot
+│   ├── citizen_dashboard.png        # Citizen Portal Dashboard screenshot
+│   ├── officer_dashboard.png        # Police Officer Portal Dashboard screenshot
+│   └── admin_dashboard.png          # Administrator Portal Dashboard screenshot
+│
+├── vercel.json                      # Vercel deployment configuration
+├── structure.txt                    # Project directory hierarchy (This file)
+├── notes.txt                        # Development notes, business logic, and setup guidelines
+└── snapshots.md                     # Visual walkthrough document linking the PNG screenshots
+
+========================================================================
